@@ -1,0 +1,7 @@
+import { createFileRoute,Link } from '@tanstack/react-router';
+import { useEffect,useState } from 'react';
+import { supabase } from '@/integrations/supabase/client';
+import { pageHead } from '@/lib/content';
+import { toast } from 'sonner';
+export const Route=createFileRoute('/reset-password')({head:()=>pageHead('Reset your password','Securely reset your CIMSR applicant account password.'),component:Reset});
+function Reset(){const [valid,setValid]=useState(false);const [password,setPassword]=useState('');const [busy,setBusy]=useState(false);useEffect(()=>{if(window.location.hash.includes('type=recovery'))setValid(true);const {data:{subscription}}=supabase.auth.onAuthStateChange(event=>{if(event==='PASSWORD_RECOVERY')setValid(true)});return ()=>subscription.unsubscribe()},[]);return <div className="container-wide py-14"><div className="panel max-w-md mx-auto"><h1 className="text-3xl mb-5">Set a new password</h1>{!valid?<p className="subtle">Open the password recovery link sent to your email. <Link to="/portal" className="underline">Return to sign in</Link></p>:<form onSubmit={async e=>{e.preventDefault();setBusy(true);const {error}=await supabase.auth.updateUser({password});setBusy(false);if(error)toast.error(error.message);else toast.success('Password updated. You can return to your portal.')}}><label className="field">New password<input required type="password" minLength={8} value={password} onChange={e=>setPassword(e.target.value)}/></label><button className="btn btn-navy mt-5" disabled={busy}>Update password</button></form>}</div></div>}

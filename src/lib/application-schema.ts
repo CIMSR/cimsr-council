@@ -1,0 +1,8 @@
+import { z } from 'zod';
+import { tracks } from './content';
+export const qualificationSchema=z.discriminatedUnion('pathway',[
+ z.object({pathway:z.literal('A'),regulatory_body:z.string().trim().min(1),province:z.string().trim().min(1),license_number:z.string().trim().min(1),good_standing:z.literal(true),institution:z.string().max(300).default(''),specialty:z.string().max(300).default(''),profile_url:z.string().max(500).default('')}),
+ z.object({pathway:z.literal('B'),degree:z.enum(['MD','MD-PhD','PhD']),university:z.string().trim().min(1),year:z.string().regex(/^\d{4}$/).refine(y=>Number(y)>=1900&&Number(y)<=new Date().getFullYear(),'Enter a valid conferral year'),laboratory:z.string().trim().min(1),research_focus:z.string().trim().min(1),institution:z.string().max(300).default(''),specialty:z.string().max(300).default(''),profile_url:z.string().max(500).default('')})
+]);
+export const applicationSchema=z.object({full_name:z.string().trim().min(2).max(200),email:z.email(),phone:z.string().trim().min(7).max(50),credentials:z.string().trim().min(1).max(100),home_address:z.string().trim().min(8).max(1000),mailing_address:z.string().trim().min(8).max(1000),citizenship:z.literal(true),qualification:qualificationSchema,track:z.string().refine(t=>tracks.some(x=>x.title===t),'Select an available track'),mission_statement:z.string().trim().min(20).max(5000),growth_capabilities:z.array(z.string().max(150)).max(10).default([]),lab_scope:z.array(z.string().max(150)).max(10).default([]),network_reach:z.string().max(1000).default(''),interview_slot_id:z.uuid().nullable().default(null),cv_path:z.string().max(500).default('')});
+export type ApplicationInput=z.infer<typeof applicationSchema>;
