@@ -14,6 +14,90 @@ export type Database = {
   }
   public: {
     Tables: {
+      agreement_acceptances: {
+        Row: {
+          application_id: string
+          application_snapshot: NonNullable<Json>
+          consent_text: string
+          document_sha256: string
+          id: string
+          legal_name: string
+          signed_at: string
+          user_id: string
+          verification_hash: string
+          version: string
+        }
+        ComputedFields: never
+        Insert: {
+          application_id: string
+          application_snapshot: NonNullable<Json>
+          consent_text: string
+          document_sha256: string
+          id?: string
+          legal_name: string
+          signed_at?: string
+          user_id: string
+          verification_hash: string
+          version: string
+        }
+        Update: {
+          application_id?: string
+          application_snapshot?: NonNullable<Json>
+          consent_text?: string
+          document_sha256?: string
+          id?: string
+          legal_name?: string
+          signed_at?: string
+          user_id?: string
+          verification_hash?: string
+          version?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "agreement_acceptances_application_id_fkey"
+            columns: ["application_id"]
+            isOneToOne: true
+            referencedRelation: "applications"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "agreement_acceptances_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "agreement_acceptances_version_fkey"
+            columns: ["version"]
+            isOneToOne: false
+            referencedRelation: "agreement_versions"
+            referencedColumns: ["version"]
+          },
+        ]
+      }
+      agreement_versions: {
+        Row: {
+          document_path: string
+          document_sha256: string
+          title: string
+          version: string
+        }
+        ComputedFields: never
+        Insert: {
+          document_path: string
+          document_sha256: string
+          title: string
+          version: string
+        }
+        Update: {
+          document_path?: string
+          document_sha256?: string
+          title?: string
+          version?: string
+        }
+        Relationships: []
+      }
       applications: {
         Row: {
           category: string
@@ -176,6 +260,16 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      accept_official_agreement: {
+        Args: {
+          _application_id: string
+          _consent: boolean
+          _document_sha256: string
+          _legal_name: string
+          _version: string
+        }
+        Returns: string
+      }
       available_interview_slots: {
         Args: Record<PropertyKey, never>
         Returns: {

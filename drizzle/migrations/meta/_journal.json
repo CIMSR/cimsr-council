@@ -15,6 +15,13 @@
       "when": 1797800561825,
       "tag": "0001_cimsr_admin_and_availability",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797811692320,
+      "tag": "0002_cimsr_official_agreement_acceptance",
+      "breakpoints": true
     }
   ]
 }
