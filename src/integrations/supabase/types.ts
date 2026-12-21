@@ -76,6 +76,49 @@ export type Database = {
           },
         ]
       }
+      agreement_countersignatures: {
+        Row: {
+          acceptance_id: string
+          id: string
+          office: string
+          officer_name: string
+          officer_user_id: string
+          signed_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          acceptance_id: string
+          id?: string
+          office?: string
+          officer_name: string
+          officer_user_id: string
+          signed_at?: string
+        }
+        Update: {
+          acceptance_id?: string
+          id?: string
+          office?: string
+          officer_name?: string
+          officer_user_id?: string
+          signed_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "agreement_countersignatures_acceptance_id_fkey"
+            columns: ["acceptance_id"]
+            isOneToOne: true
+            referencedRelation: "agreement_acceptances"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "agreement_countersignatures_officer_user_id_fkey"
+            columns: ["officer_user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       agreement_versions: {
         Row: {
           document_path: string
@@ -276,6 +319,14 @@ export type Database = {
           id: string
           starts_at: string
         }[]
+      }
+      countersign_official_agreement: {
+        Args: {
+          _acceptance_id: string
+          _authorized: boolean
+          _officer_name: string
+        }
+        Returns: string
       }
       has_role: {
         Args: {

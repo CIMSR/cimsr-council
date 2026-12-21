@@ -1,0 +1,22 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { useState } from 'react';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { AuthGate } from '@/components/auth-gate';
+import { getAdmin, approveApplication } from '@/lib/recruitment.functions';
+import { getAcceptances, countersignAgreement } from '@/lib/agreement.functions';
+import { pageHead } from '@/lib/content';
+export const Route = createFileRoute('/admin')({ head: () => pageHead('Admin Command Center', 'Protected CIMSR application review and President / Secretariat agreement sign-off.'), component: () => <AuthGate><Admin/></AuthGate> });
+function Admin() {
+  const load = useServerFn(getAdmin); const approve = useServerFn(approveApplication); const loadReceipts = useServerFn(getAcceptances); const sign = useServerFn(countersignAgreement); const client = useQueryClient();
+  const [name, setName] = useState(''); const [authorized, setAuthorized] = useState(false);
+  const data = useQuery({ queryKey: ['admin'], queryFn: () => load({ data: { category: '', q: '', page: 0 } }) });
+  const receipts = useQuery({ queryKey: ['acceptances'], queryFn: () => loadReceipts(), enabled: !!data.data?.allowed });
+  const approval = useMutation({ mutationFn: approve, onSuccess: () => client.invalidateQueries({ queryKey: ['admin'] }) });
+  const countersign = useMutation({ mutationFn: sign, onSuccess: () => client.invalidateQueries({ queryKey: ['acceptances'] }) });
+  if (data.isPending) return <div className="container-wide py-12" role="status">Checking administrator access…</div>;
+  if (data.error) return <div className="container-wide py-12" role="alert">{data.error.message}</div>;
+  if (!data.data?.allowed) return <div className="container-wide py-12"><h1 className="text-3xl">Administrator access required</h1><p className="subtle mt-4">This area is restricted to authorized CIMSR administrators.</p></div>;
+  return <div className="container-wide py-12"><p className="eyebrow">Protected institutional review</p><h1 className="text-4xl my-5">Admin Command Center</h1><p className="subtle">{data.data.metrics.total} applications • {data.data.metrics.approved} approved</p>{data.data.applications.length === 0 && <p className="panel mt-5">No applications have been submitted.</p>}{data.data.applications.map(a => <article key={a.id} className="panel mt-5"><h2 className="text-2xl">{a.full_name}</h2><p className="subtle">{a.track} • {a.status}</p><p className="subtle">{a.credentials} • {a.email}</p><p className="subtle my-4">{a.mission_statement}</p>{a.status === 'submitted' && <button className="btn btn-navy" disabled={approval.isPending} onClick={() => approval.mutate({ data: { id: a.id } })}>Approve application</button>}</article>)}{approval.error && <p role="alert">{approval.error.message}</p>}
+    <section className="panel mt-8"><h2 className="text-2xl">President / Secretariat sign-off</h2><p className="subtle my-4">Only sign if you are authorized to act for the Office of the President / Secretariat. Administrator access alone does not establish that authority.</p><label className="field">Authorized officer full legal name<input value={name} onChange={e => setName(e.target.value)}/></label><label className="flex gap-3 text-sm my-5"><input type="checkbox" checked={authorized} onChange={e => setAuthorized(e.target.checked)}/>I am authorized to sign on behalf of CIMSR’s President / Secretariat and intend my typed name as my electronic signature.</label>{receipts.error && <p role="alert">{receipts.error.message}</p>}{receipts.data?.length === 0 && <p className="subtle">No volunteer acceptances are awaiting sign-off.</p>}{receipts.data?.map(r => <div key={r.id} className="border-t border-border py-5"><p>{r.legal_name} • Agreement {r.version}</p><p className="subtle break-all">Volunteer acceptance: {r.signed_at}<br/>Verification fingerprint: {r.verification_hash}</p>{r.agreement_countersignatures.length ? <p className="text-sm mt-3">Executed by both parties</p> : <button className="btn btn-gold mt-3" disabled={!authorized || name.trim().length < 2 || countersign.isPending} onClick={() => countersign.mutate({ data: { acceptance_id: r.id, officer_name: name, authorized: true } })}>Countersign as President / Secretariat</button>}</div>)}{countersign.error && <p role="alert">{countersign.error.message}</p>}</section></div>;
+}
