@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { ArrowRight, ArrowUpRight, Check, ShieldCheck, Globe2, FlaskConical, CalendarDays, PenLine, BadgeCheck } from 'lucide-react';
-const institute = '/image_f9a57934.jpg';
+import institute from '@/assets/image_f9a57934.jpg';
 import { tracks, pageHead } from '@/lib/content';
 import { TrackCard } from '@/components/track-card';
 export const Route=createFileRoute('/')({head:()=>pageHead('Advancing medicine. Empowering discovery.','Join the Canadian Institute of Medicine and Scientific Research specialist team, scientific council and executive board.'),component:Index});
