@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router';
 import { useState } from 'react';
 import { ArrowUpRight, Menu, ShieldCheck, X } from 'lucide-react';
-import logo from '@/assets/cimsr logo.avif';
+const logo = 'https://githubusercontent.com';
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   return <><div className="bg-navy text-on-navy"><div className="container-wide flex items-center justify-between py-2.5 text-[9px] tracking-[.5px]"><span className="flex items-center gap-2"><ShieldCheck size={12} className="text-gold" /> Federally Incorporated Canadian Research Institute <span className="hidden sm:inline opacity-60">• 17395612 CANADA INC.</span></span><div className="flex gap-5"><Link to="/portal" className="opacity-80">Applicant Portal <ArrowUpRight size={10} className="inline" /></Link><Link to="/admin" className="hidden sm:block opacity-80">Admin Command Center</Link></div></div></div>
