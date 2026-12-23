@@ -3,10 +3,9 @@ import { z } from 'zod';
 import { supabase } from '@/integrations/supabase/client';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { applicationSchema } from './application-schema';
-import { tracks } from './content';
 export const getAvailableSlots=createServerFn({method:'GET'}).handler(async()=>{const {data,error}=await supabase.rpc('available_interview_slots');if(error)throw new Error('Interview availability could not be loaded. Please try again.');return data;});
 export const submitApplication=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(applicationSchema).handler(async({data,context})=>{
- const selected=tracks.find(t=>t.title===data.track);if(!selected)throw new Error('Select an available track');
+ const {data:selected,error:postingError}=await context.supabase.from('opportunities').select('category').eq('title',data.track).eq('status','open').single();if(postingError||!selected)throw new Error('Select an available open opportunity');
  if(data.cv_path&&!data.cv_path.startsWith(`${context.userId}/`))throw new Error('Invalid document ownership');
  if(data.interview_slot_id){const {data:slot,error}=await context.supabase.from('interview_slots').select('starts_at').eq('id',data.interview_slot_id).single();if(error||new Date(slot.starts_at)<=new Date())throw new Error('That interview slot is unavailable');}
  const {pathway,...qualification}=data.qualification;

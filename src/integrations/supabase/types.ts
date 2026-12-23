@@ -150,6 +150,7 @@ export type Database = {
           cv_path: string
           email: string
           full_name: string
+          github_username: string
           growth_capabilities: string[]
           home_address: string
           id: string
@@ -165,6 +166,7 @@ export type Database = {
           signed_at: string | null
           status: string
           track: string
+          university_id: string
           user_id: string
           verification_hash: string | null
         }
@@ -177,6 +179,7 @@ export type Database = {
           cv_path?: string
           email: string
           full_name: string
+          github_username?: string
           growth_capabilities?: string[]
           home_address: string
           id?: string
@@ -192,6 +195,7 @@ export type Database = {
           signed_at?: string | null
           status?: string
           track: string
+          university_id?: string
           user_id: string
           verification_hash?: string | null
         }
@@ -203,6 +207,7 @@ export type Database = {
           cv_path?: string
           email?: string
           full_name?: string
+          github_username?: string
           growth_capabilities?: string[]
           home_address?: string
           id?: string
@@ -218,6 +223,7 @@ export type Database = {
           signed_at?: string | null
           status?: string
           track?: string
+          university_id?: string
           user_id?: string
           verification_hash?: string | null
         }
@@ -260,6 +266,40 @@ export type Database = {
         }
         Relationships: []
       }
+      opportunities: {
+        Row: {
+          badge: string
+          category: string
+          created_at: string
+          description: string
+          icon: string
+          id: string
+          status: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          badge?: string
+          category: string
+          created_at?: string
+          description: string
+          icon?: string
+          id?: string
+          status?: string
+          title: string
+        }
+        Update: {
+          badge?: string
+          category?: string
+          created_at?: string
+          description?: string
+          icon?: string
+          id?: string
+          status?: string
+          title?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           created_at: string
@@ -298,6 +338,75 @@ export type Database = {
         }
         Relationships: []
       }
+      volunteer_pipeline: {
+        Row: {
+          access_granted: boolean
+          application_id: string
+          stage: string
+        }
+        ComputedFields: never
+        Insert: {
+          access_granted?: boolean
+          application_id: string
+          stage?: string
+        }
+        Update: {
+          access_granted?: boolean
+          application_id?: string
+          stage?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "volunteer_pipeline_application_id_fkey"
+            columns: ["application_id"]
+            isOneToOne: true
+            referencedRelation: "applications"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      volunteer_tasks: {
+        Row: {
+          application_id: string
+          assigned_at: string
+          confirmed_at: string | null
+          details: string
+          due_at: string
+          id: string
+          status: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          application_id: string
+          assigned_at?: string
+          confirmed_at?: string | null
+          details?: string
+          due_at: string
+          id?: string
+          status?: string
+          title: string
+        }
+        Update: {
+          application_id?: string
+          assigned_at?: string
+          confirmed_at?: string | null
+          details?: string
+          due_at?: string
+          id?: string
+          status?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "volunteer_tasks_application_id_fkey"
+            columns: ["application_id"]
+            isOneToOne: false
+            referencedRelation: "applications"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
@@ -320,6 +429,7 @@ export type Database = {
           starts_at: string
         }[]
       }
+      confirm_volunteer_task: { Args: { _task_id: string }; Returns: undefined }
       countersign_official_agreement: {
         Args: {
           _acceptance_id: string
@@ -333,6 +443,10 @@ export type Database = {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
+        Returns: boolean
+      }
+      volunteer_agreement_executed: {
+        Args: { _application_id: string }
         Returns: boolean
       }
     }

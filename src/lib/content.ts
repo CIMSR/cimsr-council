@@ -1,16 +1,19 @@
+export const legalName = 'The Canadian Institute of Medicine and Scientific Research (17395612 CANADA INC.)';
+export const governanceRule = `Director is a protected governance title reserved exclusively for the Board of Directors of ${legalName}.`;
 export const tracks = [
  { title:'Physician Advisory & Clinical Governance', category:'Medical & Clinical', badge:'MD REQUIRED', description:'Shape clinical standards and provide physician-led oversight for responsible medical innovation.', icon:'medical' },
  { title:'Biomedical AI, Robotics & Decision Support', category:'Science & Research', badge:'PhD / CLINICAL RESEARCH', description:'Translate advanced science into meaningful clinical intelligence and next-generation care.', icon:'science' },
- { title:'Executive Secretariat & Scientific Council', category:'Executive & Board', badge:'MD / PhD • EXECUTIVE BOARD', description:'Guide the institute’s scientific direction, governance and strategic research priorities.', icon:'board' },
+ { title:'Executive Secretariat & Scientific Council', category:'Executive & Board', badge:'MD / PhD • EXECUTIVE BOARD', description:'Guide the scientific direction, governance and strategic research priorities of The Canadian Institute of Medicine and Scientific Research (17395612 CANADA INC.).', icon:'board' },
  { title:'Biomedical Product & Device Regulation', category:'Medical & Clinical', badge:'ISO / HEALTH CANADA', description:'Advance safe, compliant biomedical products through Canadian regulatory frameworks.', icon:'medical' },
  { title:'Emergency IT & Healthcare Cybersecurity', category:'Science & Research', badge:'TECHNOLOGY / SECURITY', description:'Strengthen resilient healthcare systems and the security of clinical information.', icon:'science' },
  { title:'Canadian Laboratory & Translational Research', category:'Laboratory Collaboration', badge:'CANADIAN MD / MD-PhD / PhD', description:'Collaborate on wet-lab validation, biomedical studies and ethical translational research.', icon:'science' },
- { title:'Enterprise Client Acquisition', category:'Growth & Leadership', badge:'VP / DIRECTOR', description:'Build inbound and outbound institutional partnerships across healthcare and biotechnology.', icon:'board' },
+ { title:'Enterprise Client Acquisition', category:'Growth & Leadership', badge:'VP / LEAD', description:'Build inbound and outbound institutional partnerships across healthcare and biotechnology.', icon:'board' },
  { title:'Global Growth & Strategic Alliances', category:'Growth & Leadership', badge:'STRATEGIC LEADERSHIP', description:'Connect healthcare, biotechnology and Halal certification markets through global alliances.', icon:'board' },
  { title:'B2B Demand Generation & Revenue Architecture', category:'Growth & Leadership', badge:'SENIOR GROWTH LEADER', description:'Develop principled inbound funnels and sustainable institutional revenue strategies.', icon:'board' },
  { title:'Commercialization & Venture Advisory Board', category:'Growth & Leadership', badge:'EXECUTIVE BOARD', description:'Guide scientific commercialization, strategic fundraising and long-term enterprise scaling.', icon:'board' },
 ] as const;
-export const categories = ['All Tracks','Medical & Clinical','Science & Research','Executive & Board','Laboratory Collaboration','Growth & Leadership'];
+export const coordinatorTitle = 'Volunteer Coordinator — Onboarding, Accountability & Task Execution';
+export const categories = ['All Tracks','Medical & Clinical','Science & Research','Executive & Board','Laboratory Collaboration','Growth & Leadership','Volunteer Operations'];
 export const growthOptions=['Enterprise Outbound Deal-Closing','Inbound Digital Funnels','Institutional/Government Retainers','Global Market Expansion','Strategic Fundraising'];
 export const labOptions=['Pre-Clinical & Wet-Lab Validation','Biomedical Device Testing','Clinical AI & Computational Modeling','Halal Pharmaceutical & Biocompatibility Assays','Joint Grant & Publication Co-Authorship'];
-export function pageHead(title:string,description:string){return {meta:[{title:`${title} | CIMSR`},{name:'description',content:description},{property:'og:title',content:`${title} | CIMSR`},{property:'og:description',content:description},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}}
+export function pageHead(title:string,description:string){return {meta:[{title:`${title} | ${legalName}`},{name:'description',content:description},{property:'og:title',content:`${title} | ${legalName}`},{property:'og:description',content:description},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}}

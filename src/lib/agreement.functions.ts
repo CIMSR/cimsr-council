@@ -15,7 +15,7 @@ export const getAgreement = createServerFn({ method: 'GET' }).middleware([requir
 export const getAcceptances = createServerFn({ method: 'GET' }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
   const { data, error } = await context.supabase.from('agreement_acceptances').select('*,agreement_countersignatures(*)').order('signed_at', { ascending: false }).limit(50);
   if (error) throw new Error('Agreement records could not be loaded.');
-  return data;
+  return data.map(r=>({...r,agreement_countersignatures:r.agreement_countersignatures?[r.agreement_countersignatures]:[]}));
 });
 export const acceptAgreement = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).inputValidator(acceptanceSchema).handler(async ({ data, context }) => {
   const { data: application, error } = await context.supabase.from('applications').select('status,full_name').eq('id', data.application_id).eq('user_id', context.userId).single();

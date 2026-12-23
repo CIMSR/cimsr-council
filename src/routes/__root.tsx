@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { legalName } from '@/lib/content';
 import { SiteHeader, SiteFooter } from "@/components/site-shell";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -83,10 +84,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "CIMSR | Canadian Medicine & Scientific Research" },
-      { name: "description", content: "The Canadian Institute of Medicine and Scientific Research. Specialist recruitment, ethical research and executive leadership." },
+      { title: legalName },
+      { name: "description", content: "The Canadian Institute of Medicine and Scientific Research (17395612 CANADA INC.). Specialist recruitment, ethical research and executive leadership." },
       { name: "author", content: "CIMSR" },
-      { property: "og:title", content: "CIMSR | Canadian Medicine & Scientific Research" },
+      { property: "og:title", content: legalName },
       { property: "og:description", content: "Specialist recruitment, ethical research and executive leadership in Canada." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
